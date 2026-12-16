@@ -1,7 +1,7 @@
 # MadSort
 
-The sorter (executable `madsort`) is a fixed-record external sorter for Linux, written for the 1 TB JouleSort benchmark
-(sortbenchmark.org). One input file, one new output file, any number of scratch
+MadSort (executable `madsort`) is a fixed-record external sorter for Linux, written for
+the 1 TB JouleSort benchmark (sortbenchmark.org). One input file, one new output file, any number of scratch
 directories. Daytona mode is the default; `--indy` assumes `gensort -a` input.
 
 ## Build
@@ -38,7 +38,8 @@ are synchronous, `MADSORT_WRITE_DEPTH` unset):
         --packet-kib 400 --read-depth 32 --output-kib 2048 \
         -T d1 -T d2 -T d3 -T d4 input sorted
 
-TODO: link to the report.
+The report is "MadSort: A Method to the Madness of Sorting on TLC Flash", submitted to
+the 2026 Sort Benchmark. The submitted binary was built from commit `3e01a06`.
 
 ## Layout
 
