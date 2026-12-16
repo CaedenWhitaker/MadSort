@@ -36,4 +36,4 @@ TODO: benchmark command lines and environment settings; link to the report.
 
 ## Licence
 
-See LICENSE. `vendor/x86-simd-sort` keeps its own licence.
+MIT; see LICENSE. `vendor/x86-simd-sort` keeps its own licence.
