@@ -49,4 +49,4 @@ the 2026 Sort Benchmark. The submitted binary was built from commit `3e01a06`.
 
 ## Licence
 
-MIT; see LICENSE. `vendor/x86-simd-sort` keeps its own licence.
+MIT; see LICENSE.
