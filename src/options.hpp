@@ -8,9 +8,9 @@
 #include <vector>
 
 namespace cli {
-constexpr char help[] = R"(jsort tuning build   Sort fixed-size records by their leading bytes, ascending.
-Usage: jsort [options] INPUT OUTPUT
-       jsort [options] -o OUTPUT INPUT
+constexpr char help[] = R"(MadSort (JouleSort 2026)   Sort fixed-size records by their leading bytes, ascending.
+Usage: madsort [options] INPUT OUTPUT
+       madsort [options] -o OUTPUT INPUT
 
 Default: Daytona, 100-byte records, 10-byte keys. Reads gensort binary or ASCII.
   --indy               Specialized for printable gensort -a keys
@@ -72,7 +72,7 @@ inline Options parse(int argc, char **argv) {
         if (!positional && arg == "--") { positional = true; continue; }
         if (positional || !arg.starts_with('-')) { paths.emplace_back(arg); continue; }
         if (arg == "--help" || arg == "-h") { fputs(help, stdout); exit(0); }
-        if (arg == "--version") { puts("jsort tuning build"); exit(0); }
+        if (arg == "--version") { puts("MadSort (JouleSort 2026)"); exit(0); }
         if (arg == "--indy" || arg == "--daytona") {
             once("mode"); o.indy = arg == "--indy"; continue;
         }

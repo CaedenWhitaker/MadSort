@@ -187,13 +187,13 @@ struct Shard {
           bool direct_io)
         : scratch(temporary(dir)), parts(buckets), fill(buckets), capacity(records), width(w),
           direct(direct_io), input(block * w + page),
-          staging((buckets + ((direct_io && getenv("JS_COST_OVERLAP")) ? WritePool::depth : 0)) * capacity * w + page),
+          staging((buckets + ((direct_io && getenv("MADSORT_OVERLAP")) ? WritePool::depth : 0)) * capacity * w + page),
           retained(retain), remaining(retain) {
         if (direct)
             check(fcntl(scratch.fd, F_SETFL, O_DIRECT), "direct scratch");
         // Pass 2 visits extents in range order, which is random in this file.
         posix_fadvise(scratch.fd, 0, 0, POSIX_FADV_RANDOM);
-        if (direct && getenv("JS_COST_OVERLAP"))
+        if (direct && getenv("MADSORT_OVERLAP"))
             writes=make_unique<WritePool>(staging.get()+buckets*capacity*w,capacity*w);
         targets.resize(buckets);
         in_ram.resize(buckets);
@@ -585,7 +585,7 @@ int main(int argc, char **argv) try {
     const size_t bytes = st.st_size, n = bytes / f.width;
     const size_t unit = direct ? lcm(page, f.width) : f.width;
     const size_t retain = args.keep * MiB;
-    const char *depth_env = getenv("JS_COST_WRITE_DEPTH");
+    const char *depth_env = getenv("MADSORT_WRITE_DEPTH");
     const size_t depth = depth_env ? cli::number(depth_env, 128) : 0;
 
     size_t workers = args.workers;
@@ -616,8 +616,8 @@ int main(int argc, char **argv) try {
             buckets *= 2;
     }
     require(buckets <= lane / 2 / unit, "partition packets exceed budget. Increase -m or reduce --ranges");
-    cost::enabled = getenv("JS_COST_PROFILE") != nullptr;
-    cost::seven = getenv("JS_COST_SEVEN") != nullptr;
+    cost::enabled = getenv("MADSORT_PROFILE") != nullptr;
+    cost::seven = getenv("MADSORT_SEVEN") != nullptr;
     cost::ranges = buckets;
     Output publication(args.output);
     auto &dest = publication.file;
@@ -749,9 +749,9 @@ int main(int argc, char **argv) try {
     }
     return 0;
 } catch (const invalid_argument &e) {
-    fprintf(stderr, "jsort: %s. Try --help.\n", e.what());
+    fprintf(stderr, "madsort: %s. Try --help.\n", e.what());
     return 2;
 } catch (const exception &e) {
-    fprintf(stderr, "jsort: %s\n", e.what());
+    fprintf(stderr, "madsort: %s\n", e.what());
     return 1;
 }

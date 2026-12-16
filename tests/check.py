@@ -36,7 +36,10 @@ def exact(src, out, width, key):
     verify(all(a[:key] <= b[:key] for a,b in zip(after,after[1:])), "wrong order")
 
 def main(d):
-    print("jsort sha256", hashlib.sha256(Path(sorter).read_bytes()).hexdigest())
+    print("madsort sha256", hashlib.sha256(Path(sorter).read_bytes()).hexdigest())
+    verify(run(sorter, '--version').strip() == 'MadSort (JouleSort 2026)', 'version')
+    verify('Usage: madsort ' in run(sorter, '--help'), 'usage')
+    verify(run(sorter, '--unknown', fail=True).startswith('madsort:'), 'error prefix')
     src, out = d/'input', d/'output'
     a, b = d/'scratch-a', d/'scratch-b'
     a.mkdir()
@@ -136,5 +139,5 @@ def main(d):
     print(f'PASS {jobs} gensort/valsort checks with full-record comparison')
 
 if __name__=='__main__':
-    with tempfile.TemporaryDirectory(prefix='jsort-check-',dir='.') as tmp:
+    with tempfile.TemporaryDirectory(prefix='madsort-check-',dir='.') as tmp:
         main(Path(tmp))
