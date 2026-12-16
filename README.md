@@ -1,6 +1,6 @@
-# jsort
+# MadSort
 
-A fixed-record external sorter for Linux, written for the 1 TB JouleSort benchmark
+The sorter (executable `jsort`) is a fixed-record external sorter for Linux, written for the 1 TB JouleSort benchmark
 (sortbenchmark.org). One input file, one new output file, any number of scratch
 directories. Daytona mode is the default; `--indy` assumes `gensort -a` input.
 
